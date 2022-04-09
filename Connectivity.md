@@ -80,11 +80,11 @@ public Connection get(int index)
 
 1. **incomingFile()**
 
-This method will search every active connection in the connections list and will wait until a connection is receiving a file. Between every complet iteration of the connections list, there is a waiting time of one second before starting again to look for a connection which is receiving a file. In case if a connection is receiving a valide file, the method returns the connection. If no connection can be found until a error occour, the method returns a null value.
+This method will search every active connection in the connections list and will wait until a connection is receiving a file. Between every complet iteration of the connections list, there is a waiting time of one second before starting again to look for a connection which is receiving a file. In case if a connection is receiving a valid file, the method returns the connection. If no connection can be found until a error occur, the method returns null.
 
 **_Returns_**
 - a connection which is receiving a file from another connection
-- a null value if no connection can be found
+- null if no connection can be found
 
 2. **waitingConnection**
 
