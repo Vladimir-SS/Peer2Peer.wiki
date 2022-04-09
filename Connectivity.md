@@ -4,6 +4,8 @@ This is the Connectivity Wiki page for the project. Here you can find a document
 
 This class keeps a track of all connections made in my network. Each client and server will use this class in order to make a connection to each other.
 
+**IMPORTANT! THIS CLASS IS SUBJECT TO CHANGE**
+
 ## Class Header
 
 ### Imports:
@@ -27,7 +29,6 @@ public class Peer
 ### Attributes:
 
 **Summary**
-
 ```java
 protected int port;
 protected ServerSocket serverSocket;
@@ -61,7 +62,35 @@ This is a list contains all created connections between different nodes in the n
 public Peer(int port) throws IOException
 ```
 
-**Details**
+**Details**   
+
 Asing to the variable *port* an port sent as a parameter. Also, creates a serverSocket on the sent port.
 
+### Methods:
+
+**Summary**
+```java
+public Connection incomingFile()
+public void waitingConnection()
+public void connectDevice(int deviceNumber) throws IOException
+public Connection get(int index)
+```
+
+**Details**
+
+1. incomingFile()
+
+2. waitingConnection
+
+3. connectDevice(int deviceNumber)
+
+4. Connection get(int index)
+
+The method will get the connection located at the index position in the connections list.
+
+**_Parameters_:**
+- index -> the index of a connection in the connections list
+
+**_Returns_**
+- a connection
 
