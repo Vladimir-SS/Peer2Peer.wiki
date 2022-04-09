@@ -4,7 +4,7 @@ This is the Connectivity Wiki page for the project. Here you can find a document
 
 This class keeps a track of all connections made in my network. Each client and server will use this class in order to make a connection to each other.
 
-**IMPORTANT! THIS CLASS IS SUBJECT TO CHANGE**
+**IMPORTANT: THIS CLASS IS SUBJECT TO CHANGE!**
 
 ## Class Header
 
