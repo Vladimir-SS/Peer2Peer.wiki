@@ -92,7 +92,7 @@ This method will accept in a variable of Socket type, called clientSocket, a con
 
 3. **connectDevice(int deviceNumber)**
 
-This method will add in the connections list a new LocalConnection, having a socket on the port given by the port variable of the class and using the address "192.168.1." to which it will pe added deviceNumber parameter, creating a new address for each new connected device.
+This method will add in the connections list a new LocalConnection, having a socket on the port given by the port variable of the class and using the address "192.168.1." to which it will be added deviceNumber parameter, creating a new address for each new connected device.
 
 **_Parameters_:**
 - deviceNumber -> the current number of the new device added in my network
