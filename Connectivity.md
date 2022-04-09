@@ -78,13 +78,23 @@ public Connection get(int index)
 
 **Details**
 
-1. incomingFile()
+1. **incomingFile()**
 
-2. waitingConnection
+This method will search every active connection in the connections list and will wait until a connection is receiving a file. Between every complet iteration of the connections list, there is a waiting time of one second before starting again to look for a connection which is receiving a file. In case if a connection is receiving a valide file, the method returns the connection. If no connection can be found until a error occour, the method returns a null value.
 
-3. connectDevice(int deviceNumber)
+**_Returns_**
+- a connection which is receiving a file from another connection
+- a null value if no connection can be found
 
-4. Connection get(int index)
+2. **waitingConnection**
+
+
+
+3. **connectDevice(int deviceNumber)**
+
+
+
+4. **Connection get(int index)**
 
 The method will get the connection located at the index position in the connections list.
 
