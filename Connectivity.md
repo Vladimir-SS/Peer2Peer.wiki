@@ -88,11 +88,17 @@ This method will search every active connection in the connections list and will
 
 2. **waitingConnection**
 
-
+This method will accept in a variable of Socket type, called clientSocket, a connection from another socket, the serverSocket attribute of the class. After a successfully "hand shake" a new LocalConnection will be added to the connections list. This new connection will have as socket the clientSocket variable
 
 3. **connectDevice(int deviceNumber)**
 
+This method will add in the connections list a new LocalConnection, having a socket on the port given by the port variable of the class and using the address "192.168.1." to which it will pe added deviceNumber parameter, creating a new address for each new connected device.
 
+**_Parameters_:**
+- deviceNumber -> the current number of the new device added in my network
+
+**_Throws_:**
+- IOException -> this is thrown if no connection can be realised at the given address
 
 4. **Connection get(int index)**
 
