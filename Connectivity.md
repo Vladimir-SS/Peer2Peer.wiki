@@ -2,6 +2,8 @@ This is the Connectivity Wiki page for the project. Here you can find a document
 
 # Peer Class
 
+This class keeps a track of all connections made in my network. Each client and server will use this class in order to make a connection to each other.
+
 ## Class Header
 
 ### Imports:
@@ -32,7 +34,7 @@ protected ServerSocket serverSocket;
 List<Connection> connections = new ArrayList<>();
 ```
 
-**Details for each attribute:**
+**Details for each attribute**
 
 1. port
 ```java
@@ -44,12 +46,22 @@ This variable keeps a number which represents the port to which each connection 
 ```java
 protected ServerSocket serverSocket;
 ```
-This variable keeps a number which represents the port to which each connection will be made.
+This variable is used by every node in my network which wants to share or receive a file. The variable create a socket on the port describe above.
 
 3. connections
 ```java
 List<Connection> connections = new ArrayList<>();
 ```
-This variable keeps a number which represents the port to which each connection will be made.
+This is a list contains all created connections between different nodes in the network.
+
+### Constructor:
+
+**Summary**
+```java
+public Peer(int port) throws IOException
+```
+
+**Details**
+Asing to the variable *port* an port sent as a parameter. Also, creates a serverSocket on the sent port.
 
 
