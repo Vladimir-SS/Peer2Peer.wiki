@@ -64,7 +64,7 @@ public Peer(int port) throws IOException
 
 **Details**   
 
-Asing to the variable *port* an port sent as a parameter. Also, creates a serverSocket on the sent port.
+Ading to the variable *port* a port sent as a parameter. Also, creates a serverSocket on the sent port.
 
 ### Methods:
 
