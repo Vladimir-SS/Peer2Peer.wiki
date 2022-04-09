@@ -34,19 +34,19 @@ List<Connection> connections = new ArrayList<>();
 
 **Details:**
 
-1. ```java
+```java
 protected int port;
 ```
 
 This variable keeps a number which represents the port to which each connection will be made.
 
-2. ```java
+```java
 protected ServerSocket serverSocket;
 ```
 
 This variable keeps a number which represents the port to which each connection will be made.
 
-3. ```java
+```java
 List<Connection> connections = new ArrayList<>();
 ```
 
