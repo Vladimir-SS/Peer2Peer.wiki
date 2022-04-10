@@ -130,7 +130,6 @@ public interface Connection
 ```
 
 ### Methods
-
 **Summary**
 ```java
 String getNameIncomingFile();
