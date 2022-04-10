@@ -118,14 +118,13 @@ This interface ensures file transfer between devices connected to the LAN.
 
 ## Interface Header
 ### Imports
-```jave
+```java
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 ```
 
 ### Header:
-
 ```java
 public interface Connection
 ```
@@ -133,7 +132,6 @@ public interface Connection
 ### Methods
 
 **Summary**
-
 ```java
 String getNameIncomingFile();
 void receiveFile(String fileName);
