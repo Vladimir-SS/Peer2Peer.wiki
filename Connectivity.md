@@ -145,3 +145,9 @@ void sendFile(String fileName);
 **_Returns_**
 
 > A string with the name of incoming file.
+
+2. **receiveFile(String fileName)**
+
+3. **sendFile(String fileName)**
+
+> A string with the name of incoming file.
