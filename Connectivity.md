@@ -143,4 +143,5 @@ void sendFile(String fileName);
 1. **getNameIncomingFile()**
  
 **_Returns_**
+
 A string with the name of incoming file.
