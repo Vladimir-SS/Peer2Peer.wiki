@@ -148,6 +148,8 @@ void sendFile(String fileName);
 
 2. **receiveFile(String fileName)**
 
+This method ensures the receiving the file provided by **_fileName_** parameter from the other device of the connection.
+
 3. **sendFile(String fileName)**
 
-> A string with the name of incoming file.
+This method ensures the sending of the file provided by **_fileName_** parameter to the other device of the connection.
