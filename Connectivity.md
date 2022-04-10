@@ -110,3 +110,5 @@ The method will get the connection located at the index position in the connecti
 **_Returns_**
 - a connection
 
+
+# Peer Class
