@@ -111,4 +111,4 @@ The method will get the connection located at the index position in the connecti
 - a connection
 
 
-# Peer Class
+# Connection Class
