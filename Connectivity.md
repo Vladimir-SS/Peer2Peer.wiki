@@ -130,9 +130,11 @@ import java.io.OutputStream;
 public interface Connection
 ```
 
-###Methods
+### Methods
+
 **Summary**
-```jave
+
+```java
 String getNameIncomingFile();
 void receiveFile(String fileName);
 void sendFile(String fileName);
