@@ -111,4 +111,20 @@ The method will get the connection located at the index position in the connecti
 - a connection
 
 
-# Connection Class
+# Connection Interface
+This interface ensures file transfer between devices connected to the LAN.
+**IMPORTANT: THIS INTERFACE IS SUBJECT TO CHANGE!**
+
+## Interface Header
+### Imports
+```jave
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+```
+
+### Header:
+
+```java
+public interface Connection
+```
