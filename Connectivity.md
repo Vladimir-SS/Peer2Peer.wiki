@@ -113,6 +113,7 @@ The method will get the connection located at the index position in the connecti
 
 # Connection Interface
 This interface ensures file transfer between devices connected to the LAN.
+
 **IMPORTANT: THIS INTERFACE IS SUBJECT TO CHANGE!**
 
 ## Interface Header
@@ -128,3 +129,18 @@ import java.io.OutputStream;
 ```java
 public interface Connection
 ```
+
+###Methods
+**Summary**
+```jave
+String getNameIncomingFile();
+void receiveFile(String fileName);
+void sendFile(String fileName);
+```
+
+**Details**
+
+1. **getNameIncomingFile()**
+ 
+**_Returns_**
+A string with the name of incoming file.
