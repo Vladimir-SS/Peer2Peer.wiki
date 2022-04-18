@@ -1,1 +1,1 @@
-# write here
+paleta culori - https://coolors.co/69a2b8-ccdde2-d4ba9e-dc965a-c3f73a-04080f
