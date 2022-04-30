@@ -136,6 +136,108 @@ The method will get the connection with the IP address *ip* from the connections
 - a connection
 
 
+# ConnectionsManager Class
+
+This class keeps a track of all connections that are accepted by a node, managing them.
+
+**IMPORTANT: THIS CLASS IS SUBJECT TO CHANGE!**
+
+## Class Header
+
+### Imports:
+
+```java
+import java.net.ServerSocket;
+import java.io.IOException;
+import java.net.Socket;
+import java.util.HashMap;
+import java.util.Map;
+```
+
+### Header:
+
+```java
+public class ConnectionsManager implements Runnable
+```
+
+## Class Summary
+
+### Attributes:
+
+**Summary**
+```java
+private static volatile ConnectionsManager instance = null;
+protected int serverPort = 8080;
+protected ServerSocket serverSocket = null;
+protected boolean isStopped = false;
+protected Thread runningThread = null;
+protected Map<String,Connection> connections = new HashMap<>();
+```
+
+**Details for each attribute**
+
+1. instance
+```java
+private static volatile ConnectionsManager instance = null;
+```
+This is private variable used as a inner instace of class. The default value of this instance is null.
+
+2. serverPort
+```java
+protected int serverPort = 8080;
+```
+This variable represents the port on which the connection is made. The default value of port is 8080.
+
+3. serverSocket
+```java
+protected ServerSocket serverSocket = null;
+```
+This variable represents the socket used by the connection. The default value of socket is null.
+
+4. isStopped
+```java
+protected boolean isStopped = false;
+```
+This variable is used by the thread which is accepting new connections. While this variable has the value of *false* the thread is keep looking for new posible connections.
+
+5. runningThread
+```java
+protected Thread runningThread = null;
+```
+This variable is used to store the thread that is used by the class in order to accept new connections.
+
+6. connections
+```java
+protected Map<String,Connection> connections = new HashMap<>();
+```
+This variable keeps a track of all connections that are realised for a certain client address.
+
+### Constructor:
+
+**Summary**
+```java
+private ConnectionsManager(int port)
+```
+
+**Details**   
+
+This constructor will simply set the variable *serverPort* to the value of parameter *port*.
+
+### Methods:
+
+**Summary**
+```java
+protected static ConnectionsManager getInstance(int port)
+public void run()
+private synchronized boolean isStopped()
+public synchronized void stop()
+private void openServerSocket()
+```
+
+**Details**
+TO DO!!!
+
+
 # Connection Interface
 This interface ensures file transfer between devices connected to the LAN.
 
