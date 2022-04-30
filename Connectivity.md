@@ -11,11 +11,14 @@ This class keeps a track of all connections made in my network. Each client and 
 ### Imports:
 
 ```java
+import java.io.BufferedReader;
 import java.io.IOException;
-import java.net.ServerSocket;
+import java.io.InputStreamReader;
+import java.net.InetAddress;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 ```
 
 ### Header:
@@ -31,8 +34,7 @@ public class Peer
 **Summary**
 ```java
 protected int port;
-protected ServerSocket serverSocket;
-List<Connection> connections = new ArrayList<>();
+private ConnectionsManager connectionsManager = null;
 ```
 
 **Details for each attribute**
@@ -43,17 +45,11 @@ protected int port;
 ```
 This variable keeps a number which represents the port to which each connection will be made.
 
-2. serverSocket
+2. connectionsManager
 ```java
-protected ServerSocket serverSocket;
+private ConnectionsManager connectionsManager = null;
 ```
-This variable is used by every node in my network which wants to share or receive a file. The variable create a socket on the port describe above.
-
-3. connections
-```java
-List<Connection> connections = new ArrayList<>();
-```
-This is a list contains all created connections between different nodes in the network.
+This variable is used by every node in my network which wants to share or receive a file. The variable is of type *ConnectionsManager* and keeps a track of each connection made by a node.
 
 ### Constructor:
 
@@ -64,50 +60,79 @@ public Peer(int port) throws IOException
 
 **Details**   
 
-Ading to the variable *port* a port sent as a parameter. Also, creates a serverSocket on the sent port.
+Ading to the variable *port* a port sent as a parameter. Also, it's starts his connectionsManager variable to keep a track of all connections made by a node.
 
 ### Methods:
 
 **Summary**
 ```java
+private void startConnectionsManager()
+public List<String> getDevices() throws InterruptedException, IOException
+private List<String> getIPsUsingPing() throws InterruptedException
+public synchronized void checkActiveConnections()
 public Connection incomingFile()
-public void waitingConnection()
-public void connectDevice(int deviceNumber) throws IOException
-public Connection get(int index)
+public void connectDevice(String deviceIP, int devicePort) throws IOException
+public Connection get(String ip)
 ```
 
 **Details**
 
-1. **incomingFile()**
+1. **startConnectionsManager()**
 
-This method will search every active connection in the connections list and will wait until a connection is receiving a file. Between every complete iteration of the connections list, there is a waiting time of one second before starting again to look for a connection which is receiving a file. In case if a connection is receiving a valid file, the method returns the connection. If no connection can be found until a error occur, the method returns null.
+This method will create a connectionsManager variable listening to the same port as the node. After that it's creating a new thread for this new connection in order to keep a track of all future connections made by this node.
 
-**_Returns_**
+2. **getDevices()**
+
+This method will simply return the list of strings created by the method **getIPsUsingPing**.
+
+**_Throws_:**
+- InterruptedException
+- IOException
+
+**_Returns_:**
+- a list of strings created by **getIPsUsingPing** method
+
+3. **getIPsUsingPing()**
+
+This method will create a list of all IP addresses that can be reach from a node. The method will check all 255 posible connections and if a connection can be created in under 5 seconds, the IP address of the node at the other end of the connection will be added to the list. For all 255 posible connections is created a thread in order to speed up the process.
+
+**_Throws_:**
+- InterruptedException
+
+**_Returns_:**
+- a list of strings contained all the IP addresses that are reachable from a node
+
+4. **checkActiveConnections()**
+
+This method will use the connectionsManager variable and will print the name of every node that is connected to the port that is calling the method.
+
+5. **incomingFile()**
+
+This method will search every active connection in the connectionsManager list and will wait until a connection is receiving a file. Between every complete iteration of the connections list, there is a waiting time of one second before starting again to look for a connection which is receiving a file. In case if a connection is receiving a valid file, the method returns the connection. If no connection can be found until a error occur, the method returns null.
+
+**_Returns_:**
 - a connection which is receiving a file from another connection
 - null if no connection can be found
 
-2. **waitingConnection**
+6. **connectDevice(String deviceIP, int devicePort)**
 
-This method will accept in a variable of Socket type, called clientSocket, a connection from another socket, the serverSocket attribute of the class. After a successfully "hand shake" a new LocalConnection will be added to the connections list. This new connection will have as socket the clientSocket variable
-
-3. **connectDevice(int deviceNumber)**
-
-This method will add in the connections list a new LocalConnection, having a socket on the port given by the port variable of the class and using the address "192.168.1." to which it will be added deviceNumber parameter, creating a new address for each new connected device.
+This method will add in the connections list of the variable connectionsManager a new LocalConnection, having a socket on the port given by the devicePort parameter and using the address given by deviceIP parameter. This new connection name will be her IP address.
 
 **_Parameters_:**
-- deviceNumber -> the current number of the new device added in my network
+- deviceIP -> the IP address of the device that is trying to connect
+- devicePort -> the port on which the device is trying to connect
 
 **_Throws_:**
-- IOException -> this is thrown if no connection can be realised at the given address
+- IOException
 
-4. **Connection get(int index)**
+7. **Connection get(String ip)**
 
-The method will get the connection located at the index position in the connections list.
+The method will get the connection with the IP address *ip* from the connections list of connectionsManager variable.
 
 **_Parameters_:**
-- index -> the index of a connection in the connections list
+- ip -> the IP address of a connection in the connections list of connectionsManager variable
 
-**_Returns_**
+**_Returns_:**
 - a connection
 
 
