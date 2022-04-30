@@ -39,13 +39,13 @@ private ConnectionsManager connectionsManager = null;
 
 **Details for each attribute**
 
-#### port
+#### 1. port
 ```java
 protected int port;
 ```
 This variable keeps a number which represents the port to which each connection will be made.
 
-2. connectionsManager
+#### 2. connectionsManager
 ```java
 private ConnectionsManager connectionsManager = null;
 ```
@@ -77,11 +77,11 @@ public Connection get(String ip)
 
 **Details**
 
-1. **startConnectionsManager()**
+#### 1. **startConnectionsManager()**
 
 This method will create a connectionsManager variable listening to the same port as the node. After that it's creating a new thread for this new connection in order to keep a track of all future connections made by this node.
 
-2. **getDevices()**
+#### 2. **getDevices()**
 
 This method will simply return the list of strings created by the method **getIPsUsingPing**.
 
@@ -92,7 +92,7 @@ This method will simply return the list of strings created by the method **getIP
 **_Returns_:**
 - a list of strings created by **getIPsUsingPing** method
 
-3. **getIPsUsingPing()**
+#### 3. **getIPsUsingPing()**
 
 This method will create a list of all IP addresses that can be reach from a node. The method will check all 255 posible connections and if a connection can be created in under 5 seconds, the IP address of the node at the other end of the connection will be added to the list. For all 255 posible connections is created a thread in order to speed up the process.
 
@@ -102,11 +102,11 @@ This method will create a list of all IP addresses that can be reach from a node
 **_Returns_:**
 - a list of strings contained all the IP addresses that are reachable from a node
 
-4. **checkActiveConnections()**
+#### 4. **checkActiveConnections()**
 
 This method will use the connectionsManager variable and will print the name of every node that is connected to the port that is calling the method.
 
-5. **incomingFile()**
+#### 5. **incomingFile()**
 
 This method will search every active connection in the connectionsManager list and will wait until a connection is receiving a file. Between every complete iteration of the connections list, there is a waiting time of one second before starting again to look for a connection which is receiving a file. In case if a connection is receiving a valid file, the method returns the connection. If no connection can be found until a error occur, the method returns null.
 
@@ -114,7 +114,7 @@ This method will search every active connection in the connectionsManager list a
 - a connection which is receiving a file from another connection
 - null if no connection can be found
 
-6. **connectDevice(String deviceIP, int devicePort)**
+#### 6. **connectDevice(String deviceIP, int devicePort)**
 
 This method will add in the connections list of the variable connectionsManager a new LocalConnection, having a socket on the port given by the devicePort parameter and using the address given by deviceIP parameter. This new connection name will be her IP address.
 
@@ -125,7 +125,7 @@ This method will add in the connections list of the variable connectionsManager 
 **_Throws_:**
 - IOException
 
-7. **Connection get(String ip)**
+#### 7. **Connection get(String ip)**
 
 The method will get the connection with the IP address *ip* from the connections list of connectionsManager variable.
 
@@ -176,37 +176,37 @@ protected Map<String,Connection> connections = new HashMap<>();
 
 **Details for each attribute**
 
-1. instance
+#### 1. instance
 ```java
 private static volatile ConnectionsManager instance = null;
 ```
 This is private variable used as a inner instace of class. The default value of this instance is null.
 
-2. serverPort
+#### 2. serverPort
 ```java
 protected int serverPort = 8080;
 ```
 This variable represents the port on which the connection is made. The default value of port is 8080.
 
-3. serverSocket
+#### 3. serverSocket
 ```java
 protected ServerSocket serverSocket = null;
 ```
 This variable represents the socket used by the connection. The default value of socket is null.
 
-4. isStopped
+#### 4. isStopped
 ```java
 protected boolean isStopped = false;
 ```
 This variable is used by the thread which is accepting new connections. While this variable has the value of *false* the thread is keep looking for new posible connections.
 
-5. runningThread
+#### 5. runningThread
 ```java
 protected Thread runningThread = null;
 ```
 This variable is used to store the thread that is used by the class in order to accept new connections.
 
-6. connections
+#### 6. connections
 ```java
 protected Map<String,Connection> connections = new HashMap<>();
 ```
