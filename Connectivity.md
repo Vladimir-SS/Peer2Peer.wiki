@@ -8,7 +8,7 @@ This class keeps a track of all connections made in my network. Each client and 
 
 ## Class Header
 
-### Imports:
+### Imports
 
 ```java
 import java.io.BufferedReader;
