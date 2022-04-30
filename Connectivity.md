@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 ```
 
-### Header:
+### Header
 
 ```java
 public class Peer
@@ -29,7 +29,7 @@ public class Peer
 
 ## Class Summary
 
-### Attributes:
+### Attributes
 
 **Summary**
 ```java
@@ -51,7 +51,7 @@ private ConnectionsManager connectionsManager = null;
 ```
 This variable is used by every node in my network which wants to share or receive a file. The variable is of type *ConnectionsManager* and keeps a track of each connection made by a node.
 
-### Constructor:
+### Constructor
 
 **Summary**
 ```java
@@ -62,7 +62,7 @@ public Peer(int port) throws IOException
 
 Ading to the variable *port* a port sent as a parameter. Also, it's starts his connectionsManager variable to keep a track of all connections made by a node.
 
-### Methods:
+### Methods
 
 **Summary**
 ```java
@@ -144,7 +144,7 @@ This class keeps a track of all connections that are accepted by a node, managin
 
 ## Class Header
 
-### Imports:
+### Imports
 
 ```java
 import java.net.ServerSocket;
@@ -154,7 +154,7 @@ import java.util.HashMap;
 import java.util.Map;
 ```
 
-### Header:
+### Header
 
 ```java
 public class ConnectionsManager implements Runnable
@@ -162,7 +162,7 @@ public class ConnectionsManager implements Runnable
 
 ## Class Summary
 
-### Attributes:
+### Attributes
 
 **Summary**
 ```java
@@ -212,7 +212,7 @@ protected Map<String,Connection> connections = new HashMap<>();
 ```
 This variable keeps a track of all connections that are realised for a certain client address.
 
-### Constructor:
+### Constructor
 
 **Summary**
 ```java
@@ -223,7 +223,7 @@ private ConnectionsManager(int port)
 
 This constructor will simply set the variable *serverPort* to the value of parameter *port*.
 
-### Methods:
+### Methods
 
 **Summary**
 ```java
