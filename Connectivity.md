@@ -125,7 +125,7 @@ This method will add in the connections list of the variable connectionsManager 
 **_Throws_:**
 - IOException
 
-#### 7. **Connection get(String ip)**
+#### 7. **get(String ip)**
 
 The method will get the connection with the IP address *ip* from the connections list of connectionsManager variable.
 
@@ -134,6 +134,7 @@ The method will get the connection with the IP address *ip* from the connections
 
 **_Returns_:**
 - a connection
+
 
 
 # ConnectionsManager Class
@@ -180,7 +181,7 @@ protected Map<String,Connection> connections = new HashMap<>();
 ```java
 private static volatile ConnectionsManager instance = null;
 ```
-This is private variable used as a inner instace of class. The default value of this instance is null.
+This is private variable used as a inner instace of class and ensures the existence of a single instace of the class at any given moment. The default value of this instance is null.
 
 #### 2. serverPort
 ```java
@@ -235,7 +236,36 @@ private void openServerSocket()
 ```
 
 **Details**
-TO DO!!!
+
+#### 1. **getInstance(int port)**
+
+This method will return an istance of class. If the variable *instance* of class is null both locally and as well as in all the threads that use the class then the *instance* variable is initialized as a new instance of class, calling the constructor with the parameter *port*.
+
+**_Parameters_:**
+- port -> the port used to create a new instace of ConnectionsManager class 
+
+**_Returns_:**
+- an instance of ConnectionsManager class
+
+#### 2. **run()**
+
+This method override the *run* method of the Runnable interface. Every new thread calling a instace of this class will use the code write in this method.  At the beginning of method the variable *runningThread* is initialized with the value of the thread that is currently running the method and a new socket is open, calling the *openServerSocket* method. After that, in a loop, new connections are expected and when a new connection is made a new *LocalConnection* will be added on the *connections* map variable, having as key the IP address of the node requesting the connection.
+
+#### 3. **isStopped()**
+
+This method will return the value of variable *isStopped*. If the returned value is false the thread is still looking for new posible connections.
+
+**_Returns_:**
+- the value of *isStopped* variable
+
+#### 4. **stop()**
+
+This method will stop the thread, changing the value of *isStopped* variable to true and closing the socket for the node who was waiting for connections.
+
+#### 5. **openServerSocket()**
+
+This method will open a new socket, initializing the variable *serverSocket* with a new instance of ServerSocket type, using as port the *serverPort* variable.
+
 
 
 # Connection Interface
