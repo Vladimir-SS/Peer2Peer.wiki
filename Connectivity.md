@@ -310,7 +310,7 @@ This method ensures the receiving the file provided by **_fileName_** parameter 
 
 This method ensures the sending of the file provided by **_fileName_** parameter to the other device of the connection.
 
-#
+#UML
 ```mermaid
 classDiagram
 class Peer:::peer{
