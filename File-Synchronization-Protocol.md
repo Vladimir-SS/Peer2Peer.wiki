@@ -45,9 +45,9 @@ When it is sent to a peer, each request file follows a specific template:
     "rootPath": 
 }
 ```
-* root: contains subdirectories and files;
-* action: the name of the action to be performed by the receiver;
-* rootPath: the targeted folder/subdirectory. If the entire synchronized folder is targeted, it's value will be "".
+* **root**: contains subdirectories and files;
+* **action**: the name of the action to be performed by the receiver;
+* **rootPath**: the targeted folder/subdirectory. If the entire synchronized folder is targeted, it's value will be "".
 
 ### Example (for fetching a single file):
 ```json
