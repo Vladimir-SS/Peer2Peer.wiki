@@ -6,14 +6,13 @@ File{
 }
 
 Directory{
-    "directories": <Directory>[];
-    "files": <File>[];
+    "directories": Directory[];
+    "files": File[];
 }
 
 Request{
-    "root": <Directory>;
+    "root": Directory;
     "rootPath": String;
-    "connection": <Connection>;
     "action": Sync|Fetch|Delete;
 }
 ```
@@ -27,10 +26,12 @@ Every device can receive three different requests from another device; each can 
 
 ### 2. Sync:
 <p>
-    The receiving device will initially treat this request as a "Fetch" request. After that, it will then send its own "Fetch" request back to the initial sender.
+    The receiving device will initially treat this request as a "Fetch" request. After that, it will then send a similar "Fetch" request back to the initial sender.
 </p>
 
 ### 3. Delete:
 <p>
     The receiving device will delete all files from a specified location.
 </p>
+
+
