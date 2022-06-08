@@ -12,7 +12,7 @@ Directory{
 
 Request{
     "root": Directory;
-    "rootPath": String;
+    "path": String;
     "action": Sync|Fetch|Delete;
 }
 ```
