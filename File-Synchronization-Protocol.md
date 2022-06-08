@@ -42,7 +42,7 @@ When it is sent to a peer, each request file follows a specific template:
     "root":{
     },
     "action": ,
-    "rootPath": 
+    "path": 
 }
 ```
 * **root**: contains subdirectories and files;
@@ -55,10 +55,10 @@ When it is sent to a peer, each request file follows a specific template:
     "root":{
         "directories": {},
         "files": {
-            "": "dateOfLastModification"
+            "": "date of last modification"
         }
     },
     "action": "Fetch",
-    "rootPath": "pathToFile"
+    "path": "pathToFile"
 }
 ```
