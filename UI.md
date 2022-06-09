@@ -4,7 +4,7 @@ This page will describe the MyP2P GUI
 ***
 
 # First Page
-## Screenshot
+## Design Picture
 ![FirstPage](https://user-images.githubusercontent.com/75565624/172845149-82789ac0-6343-457d-b9d3-89a829a5a26b.PNG)
 ## Description
 In the first page we have a text field in which we wait for the user of the application to introduce a port number for which the application will be run onto.A number between 1024 and 65353 that is available(no other process is using it) is valid for the port chosen for this application.
@@ -31,7 +31,7 @@ In the port number is valid,then the page switches to the Files Page of the appl
 ***
 
 # Menu Bar
-## Screenshot
+## Design Picture
 ![MenuBar](https://user-images.githubusercontent.com/75565624/172850268-bd88924f-dde2-4f50-ac41-955c97b4f3d7.PNG)
 ## Description
 The Menu Bar is responsible with changing the current page to another page by pressing a button.It contains 4 buttons ,and each button has associated a page which will be displayed if pressed.
@@ -48,7 +48,7 @@ If pressed ,this button will open the Settings Page
 ***
 
 # Connections Page
-## Screenshot
+## Design Picture
 ![ConnectionPage](https://user-images.githubusercontent.com/75565624/172853467-f87df314-9255-4ebc-aa70-1bb3028617f1.PNG)
 ## Description
 
@@ -61,7 +61,7 @@ If pressed ,this button will open the Settings Page
 ### Sync Button
 ***
 # Files Page
-## Screenshot
+## Design Picture
 
 ## Description
 
@@ -74,7 +74,7 @@ If pressed ,this button will open the Settings Page
 ***
 
 # Sync Page
-## Screenshot
+## Design Picture
 ## Description
 ## Files Table
 ### Scan for files Button
@@ -88,7 +88,7 @@ If pressed ,this button will open the Settings Page
 
 ***
 # Settings Page
-## Screenshot
+## Design Picture
 ![SettingsPage](https://user-images.githubusercontent.com/75565624/172850658-2d4550f9-276c-4ba3-818c-d4c2660241b8.PNG)
 ##Description
 This page allows the changing of visual settings such as whether to have the application in light or dark mode and the font size.It also has a field for introducing the name of the device(the name with which the machine will be seen as),a History Button and a Disconnect Button.
