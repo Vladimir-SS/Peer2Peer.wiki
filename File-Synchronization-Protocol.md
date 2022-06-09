@@ -59,6 +59,6 @@ When it is sent to a peer, each request file follows a specific template:
         }
     },
     "action": "Fetch",
-    "path": "pathToFile"
+    "path": "path/to/file"
 }
 ```
