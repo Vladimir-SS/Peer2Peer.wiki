@@ -62,6 +62,7 @@ If pressed ,this button will open the Settings Page
 ![SettingsPage](https://user-images.githubusercontent.com/75565624/172850658-2d4550f9-276c-4ba3-818c-d4c2660241b8.PNG)
 ##Description
 This page allows the changing of visual settings such as whether to have the application in light or dark mode and the font size.It also has a field for introducing the name of the device(the name with which the machine will be seen as),a History Button and a Disconnect Button.
+
 ##Rename Device field
 Allows changing the name of the device which currently runs the application.
 
