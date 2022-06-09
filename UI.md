@@ -48,22 +48,52 @@ If pressed ,this button will open the Settings Page
 ***
 
 # Connections Page
+## Screenshot
+![ConnectionPage](https://user-images.githubusercontent.com/75565624/172853467-f87df314-9255-4ebc-aa70-1bb3028617f1.PNG)
+## Description
 
+## Connections Panel
+### Synchronized Devices Table
+### Scan Button
+### New Connections Table
+## Options Panel
+### Remove Button
+### Sync Button
 ***
 # Files Page
+## Screenshot
+
+## Description
+
+## Sync Button
+
+## New Button
+
+## No Backup Button
 
 ***
 
 # Sync Page
+## Screenshot
+## Description
+## Files Table
+### Scan for files Button
+
+## Operations Panel
+### Synchronize Button
+### Delete Button
+### Fetch File Button
+
+## Browse Directory Button
 
 ***
 # Settings Page
-##Screenshot
+## Screenshot
 ![SettingsPage](https://user-images.githubusercontent.com/75565624/172850658-2d4550f9-276c-4ba3-818c-d4c2660241b8.PNG)
 ##Description
 This page allows the changing of visual settings such as whether to have the application in light or dark mode and the font size.It also has a field for introducing the name of the device(the name with which the machine will be seen as),a History Button and a Disconnect Button.
 
-##Rename Device field
+## Rename Device field
 Allows changing the name of the device which currently runs the application.
 
 ## Access History Button
