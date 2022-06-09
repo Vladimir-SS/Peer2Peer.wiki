@@ -1,3 +1,13 @@
+# Exceptions
+**BadSyncDirectory**
+
+**DeviceNotFound**
+# Sync
+### ActionHandler
+### ConnectivityResident
+### Device
+### PeerManager
+### UpcomingFileThread
 # Tree
 ## Actions
 ### DeleteDeal
@@ -7,6 +17,9 @@
 ## FileSystemTree
 ## TreeDirectory
 ## WildcardTreeDirectory
+# SynchronizedDirectory
+# FileListener
+# ListenerThread
 
 # ConnectivityResident
 The class responsible for the communication between two devices which is established by sending actions: fetch, sync and delete.
