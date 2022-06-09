@@ -11,7 +11,7 @@
 # ConnectivityResident
 The class responsible for the communication between two devices which is established by sending actions: fetch, sync and delete.
 ## Class Header
-### Imports
+ **Imports**
 ```java
 import com.google.gson.Gson;
 import connectivity.Peer;
@@ -30,13 +30,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 ```
-### Header
+**Header**
 ```java
 public class ConnectivityResident extends Thread
 ```
 
 ## Class Summary
-## Attributes
+**Attributes**
+
 **Summary**
 
 ```java
@@ -45,6 +46,7 @@ private SynchronizedDirectory synchronizedDirectory;
 private List<Connection> lastSearch = new ArrayList<>();
 ```
 **Details**
+
 **1. peer**
 ```java
 private Peer peer;
