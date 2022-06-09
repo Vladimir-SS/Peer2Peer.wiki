@@ -4,6 +4,7 @@ This page will describe the MyP2P GUI
 ***
 
 # First Page
+## Screenshot
 ![FirstPage](https://user-images.githubusercontent.com/75565624/172845149-82789ac0-6343-457d-b9d3-89a829a5a26b.PNG)
 ## Description
 In the first page we have a text field in which we wait for the user of the application to introduce a port number for which the application will be run onto.A number between 1024 and 65353 that is available(no other process is using it) is valid for the port chosen for this application.
@@ -25,13 +26,51 @@ In each of these cases ,an error message will be displayed that specifies the pr
 
 ![ErrorMessage](https://user-images.githubusercontent.com/75565624/172846867-f74935aa-ff77-44c8-90da-0e1b5d43935c.PNG)
 
-In the port number is valid,then the page switches to the Connection Page of the application.
+In the port number is valid,then the page switches to the Files Page of the application.
 
 ***
 
-
 # Menu Bar
+## Screenshot
+![MenuBar](https://user-images.githubusercontent.com/75565624/172850268-bd88924f-dde2-4f50-ac41-955c97b4f3d7.PNG)
+## Description
+The Menu Bar is responsible with changing the current page to another page by pressing a button.It contains 4 buttons ,and each button has associated a page which will be displayed if pressed.
+## Connections Button
+If pressed,this button will open the Connections Page
+## File Button
+If pressed ,this button will open the Files Page
+## Sync Button
+If pressed,this button will open the Sync Page.
+## Settings
+If pressed ,this button will open the Settings Page
+
+
+***
+
 # Connections Page
+
+***
 # Files Page
+
+***
+
 # Sync Page
+
+***
 # Settings Page
+##Screenshot
+![SettingsPage](https://user-images.githubusercontent.com/75565624/172850658-2d4550f9-276c-4ba3-818c-d4c2660241b8.PNG)
+##Description
+This page allows the changing of visual settings such as whether to have the application in light or dark mode and the font size.It also has a field for introducing the name of the device(the name with which the machine will be seen as),a History Button and a Disconnect Button.
+##Rename Device field
+Allows changing the name of the device which currently runs the application.
+
+## Access History Button
+
+## Light Theme Button
+
+## Font Dimension selection
+By selecting from 1 of 3 options,you can change the size of the font to your liking.
+
+## Disconnect Button
+The disconnect button will make the app go back to the first page and free the port that was used up to this point,allowing for changing the port value for the application.
