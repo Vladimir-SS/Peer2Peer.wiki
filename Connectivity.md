@@ -191,16 +191,232 @@ This method will open a new socket, initializing the variable serverSocket with 
 **_Throws_:**
 PortException -> A custom exception thrown if the given port is already in use
 
-####e 6. **int getServerPort()**
+#### 6. **int getServerPort()**
 
 This method will return the serverPort variable
 
-**_Throws_:**
-PortException -> A custom exception thrown if the given port is already in use
+**_Returns_:**
+- The serverPort variable of class
 
-The serverPort variable of class
+
+# LocalConnection Class
+
+This class simulates a local connection created by an end-point of our application, and manages all tasks that a normal user may encounter
+
+## Class Summary
+
+### Constructor
+
+##Constructor 1
+
+**Summary**
+```java
+default LocalConnection(Socket clientSocket)
+```
+
+**Details**   
+
+The constructor initializes the socket and the receiver and sender of class. 
+
+**_Parameters_:**
+-clientSocket -> The socket through which the connection will be made
+
+**_Throws_:**
+- IOException
+
+##Constructor 2
+
+**Summary**
+```java
+public LocalConnection(InetAddress address, int port)
+```
+
+**Details**   
+
+The constructor in used only to set the socket through which the connection will be made, receiving as parameter an IP address and a port
+
+**_Parameters_:**
+- address -> The IP address used to create a new socket
+- port -> The port used to create a new socket
+
+**_Throws_:**
+- IOException
+
+### Methods
+
+**Summary**
+```java
+public Path receiveFile(Path to) throws IOException
+public void sendFile(Path root, Path relativePath) throws IOException
+public String getName()
+public String getAddress()
+public void close() throws IOException 
+public boolean equals(Object o)
+public int hashCode()
+public String toString()
+```
+
+**Details**
+
+#### 1. **Path receiveFile(Path to)**
+
+The method use the receiver to receive a new file and calls the receiveFile() method of the receiver
+
+**_Parameters_:**
+- to -> Path of a file
+
+**_Returns_:**
+- A path to the new received file
+
+**_Throws_:**
+- IOException
+
+#### 2. **void sendFile(Path root, Path relativePath)**
+
+The method use the sender to send a file through socket and calls the sendFile() method of the sender
+
+**_Parameters_:**
+- root -> The path to the root of a file
+- relativePath -> The relative path to a file (the full path)
+
+**_Throws_:**
+- IOException
+
+#### 3. **String getName()**
+
+This is a getter just for returning the host name of the clientSocket
+
+**_Returns_:**
+- A string representing the name of the host of clientSocket
+
+#### 4. **String getAddress()**
+
+This is a getter just for returning the address of the clientSocket
+
+**_Returns_:**
+- A string representing the address of clientSocket's host
+
+#### 5. **void close()**
+
+The method is used to access and close the clientSocket
+
+**_Throws_:**
+- IOException
+
+#### 6. **boolean equals(Object o)**
+
+The method overrides the equals() method of class Object in order to compare two object of type LocalConnection
+
+**_Parameters_:**
+- o -> An object of generic type
+
+**_Returns_:**
+- A boolean value which is true only if the object o and the current instance of class are equal
+
+#### 7. **int hashCode()**
+
+The method overrides the hashCode() method of class Object in order to get a correct value of a hash code of an object of type LocalConnection. The hash is based of clientSocket local address
+
+**_Returns_:**
+- A hash code
+
+#### 8. **String toString()**
+
+The method overrides the toString() method of class Object in order to get a representation of an instance of type LocalConnection
+
+**_Returns_:**
+- A string representing a text representation of an instance of type LocalConnection
+
+
+# ConnectionSender Class
+
+This class is used to send a file through a socket
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+public ConnectionSender(Socket socket)
+```
+
+**Details**   
+
+The constructor initializes the writer, receiving a socket and set the writer to write in that socket's output stream
+
+**_Parameters_:**
+- socket -> The socket through which a file was sent and received
+
+**_Throws_:**
+- IOException
+
+### Methods
+
+**Summary**
+```java
+public synchronized void sendFile(Path root, Path relative) throws IOException
+```
+
+**Details**
+
+#### 1. **void sendFile(Path root, Path relative)**
+
+This is the only method of class which use is to send a file as a stream of bytes through a socket
+
+**_Parameters_:**
+- root -> The path to the root of a file
+- relative -> The relative path to a file (the full path)
+
+
+# ConnectionReceiver Class
+
+This class is used to receive a file which was sent through a socket
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+public ConnectionReceiver(Socket socket) 
+```
+
+**Details**   
+
+The constructor initializes the reader, receiving a socket and set the reader to read from that socket's input stream
+
+**_Parameters_:**
+- socket -> The socket through which a file was sent and received
+
+**_Throws_:**
+- IOException
+
+### Methods
+
+**Summary**
+```java
+public synchronized Path receiveFile(Path to) throws IOException 
+```
+
+**Details**
+
+#### 1. **Path receiveFile(Path to)**
+
+This is the only method of class which use is to receive a file from socket and returning the new path of that file
+
+**_Parameters_:**
+- to -> The path of new received file
+
+**_Returns_:**
+- The path of a file that was read from socket
+
+**_Throws_:**
+- IOException
+
 
 # Connection Interface
+
 This interface ensures file transfer between devices connected to the LAN.
 
 ## Methods
