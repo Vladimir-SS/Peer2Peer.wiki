@@ -26,7 +26,8 @@ In each of these cases ,an error message will be displayed that specifies the pr
 
 ![ErrorMessage](https://user-images.githubusercontent.com/75565624/172846867-f74935aa-ff77-44c8-90da-0e1b5d43935c.PNG)
 
-In the port number is valid,then the page switches to the Files Page of the application.
+In the port number is valid,then the page switches to the Files Page of the application.Otherwise,you can try to input another text as port number
+after closing the error message.
 
 ***
 
