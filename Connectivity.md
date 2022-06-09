@@ -458,3 +458,169 @@ This method is used to return the address of host
 
 **_Returns_**
 - Address of the host
+
+# Broadcast Class
+
+This is the class that performs a broadcast in our local network
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+public Broadcast(int port, int period) throws SocketException
+```
+
+**Details**   
+
+The constructor initializes the port with a given number and set the period of time for which the messages will be sent. It is also getting al the at fixed period of time
+
+**_Parameters_:**
+- port -> A port number
+- period -> A period of time in seconds
+
+**_Throws_:**
+- SocketException
+
+### Methods
+
+**Summary**
+```java
+InterfaceAddress getAvailableAddress(NetworkInterface networkInterface)
+Set<InterfaceAddress> getAvailableInterfaces()
+Set<InetAddress> getAddresses(int timeout, boolean async)
+void close()
+```
+
+**Details**
+
+#### 1. **InterfaceAddress getAvailableAddress(NetworkInterface networkInterface)**
+
+This method receive a networkInterface and returns either an address interface of that network interface of which the broadcast address is not null, or null
+
+**_Parameters_:**
+- networkInterface -> A given network interface
+
+**_Returns_:**
+- An address interface that has a broadcast address, or null
+
+#### 2. **Set<InterfaceAddress> getAvailableInterfaces()**
+
+This method search through all active network interfaces and creates a set list of all interface addresses of that network interfaces that have an available broadcast address
+
+**_Returns_:**
+- A set of all interface addresses of a user that have an available broadcast address
+
+#### 3. **Set<InetAddress> getAddresses(int timeout, boolean async)**
+
+This method returns a set of addresses that can be reached from the client who is calling this method
+
+**_Parameters_:**
+- timeout -> A fixed amount of time in which a client can receive broadcast messages
+- async -> This variable set if the receiving of data is done asynchronous or not
+
+**_Returns_:**
+- A set of addresses that are reachable from a client
+
+**_Throws_:**
+- SocketException
+- UnknownHostException
+
+#### 4. **void close()**
+
+This method is used to auto close the sender variable and the executor variable
+
+# BroadcastReceiver Class
+
+This class implements a UDP protocol transfer in order to receive and find what addresses are reachable from the current socket
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+BroadcastReceiver(int port, int timeout, Set<InetAddress> toIgnore) throws UnknownHostException, SocketException
+```
+
+**Details**   
+
+The constructor initializes the timeout, set a port on which the connection with the socket to be made and set a list of addresses that need to be ignored
+
+**_Parameters_:**
+- port -> The port on which the connection is made
+- timeout -> The time limit for receiving new connections
+- toIgnore -> A set of addresses to be ignored
+
+**_Throws_:**
+- UnknownHostException
+- SocketException
+
+### Methods
+
+**Summary**
+```java
+void run();
+Set<InetAddress> getAddresses();
+```
+
+**Details**
+
+#### 1. **void run()**
+
+This method describes what will happen when the BroadcastReceiver's start() method is called. The socket will wait for new possible connections, within a certain time limit called timeout, and adding those addresses to a set of addresses that are reachable
+
+#### 2. **Set<InetAddress> getAddresses()**
+
+The method is used to return all the addresses that are reachable from a socket
+
+**_Returns_:**
+- A set of addresses
+
+
+
+
+
+
+# BroadcastSender Class
+
+This class implements a UDP protocol transfer in order to send to a list of addresses a message
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+BroadcastSender(int port, List<InetAddress> sendTo) throws SocketException
+```
+
+**Details**   
+
+The constructor initializes the sender and the list of packages, setting for each package the address and the port together with the message that will be sent
+
+**_Parameters_:**
+- port -> The port on which the connections are made
+- sendTo -> A list of addresses that are being used to send a message
+
+**_Throws_:**
+- SocketException
+
+### Methods
+
+**Summary**
+```java
+void run();
+void close();
+```
+
+**Details**
+
+#### 1. **void run()**
+
+This method describes what will happen when the BroadcastSender's start() method is called. Every package of the list of packages is sent to a certain socket destination
+
+#### 2. **void close()**
+
+This method is used to auto close the datagram socket variable, sender
