@@ -624,3 +624,93 @@ This method describes what will happen when the BroadcastSender's start() method
 #### 2. **void close()**
 
 This method is used to auto close the datagram socket variable, sender
+
+# HandshakeException Exception
+
+Custom exception implementing SSLHandshakeException
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+public HandshakeException(int peerID)
+```
+
+**Details**   
+
+The method returns an exception with the text 'Handshake failed'
+
+**_Parameters_:**
+- peerID -> The ID of a client which fails to connect
+
+# HandshakeException Exception
+
+Custom exception implementing SSLHandshakeException
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+public HandshakeException(int peerID)
+```
+
+**Details**   
+
+The method returns an exception with the text 'Handshake failed'
+
+**_Parameters_:**
+- peerID -> The ID of a client which fails to connect
+
+# PeerAlreadyConnected Exception
+
+Custom named exception implementing AlreadyConnectedException
+
+## Class Summary
+
+### Constructor
+
+# PeerDisconnectedException Exception
+
+Custom named exception defining an Exception
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+PeerDisconnectedException(int peerId)
+PeerDisconnectedException(String peerIP)
+```
+
+**Details**   
+
+These methods throws an exception with the text 'Peer with id/ip: 'peerID'/'peepIP' disconnected'
+
+**_Parameters_:**
+- peerID -> The ID of a client
+- peerIP -> The IP address of a client
+
+# PortException Exception
+
+Custom named exception implementing BindException
+
+## Class Summary
+
+### Constructor
+
+**Summary**
+```java
+PortException(int port)
+```
+
+**Details**   
+
+This method throws an exception with the text 'Connection failed, port 'port' already in use'
+
+**_Parameters_:**
+- port - A port value
